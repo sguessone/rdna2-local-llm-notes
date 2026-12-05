@@ -29,6 +29,7 @@ Every number below was measured here; blanks mean "not measured". Methods differ
 | Qwen3.8-27B pi Q3_K_XL (dense) | llama.cpp HIP | 32K | - | 18.5 (MTP at 16K: 44 / 62) | 408-480 |
 | Qwen4-35B-A3B UD-IQ3_XXS | llama.cpp HIP, MTP, 22 layers of experts on CPU | 128K | - | 46.5 (42-51) / 37 / 27 (4K/30K/90K) | 288 / 270 / 219 |
 | Qwen4-35B-A3B UD-IQ3_XXS | Strata 0.2.26 | 128K | ~7.7K slots (10 GB) | 91.5 / 90.5 / 89.3 | ~1000 / ~1093 / ~1465 |
+| Qwen4-35B-A3B UD-IQ4_XS (+ vision on CPU) | Strata 0.2.27 | 128K | VRAM full (~16.6 GB used), RAM 22 GB | 85.3 short / 78.4 (32K) / 78.6 (94K) | 1109 / 1225 / 1264 (4.9K / 32K / 94K) |
 | GLM Maya-XS IQ1_S (73 GB) | Maya | 64K | 39-47% hit rate | 2.3-3.3 | 133 (4K), 219 (10K) |
 
 PolyStrata and Strata are different engines for the same family; the Inkling speeds on PolyStrata are a different model-file/format from the Strata `.strata` packs.
@@ -46,8 +47,11 @@ PolyStrata and Strata are different engines for the same family; the Inkling spe
 | Qwen Coder IQ1_M (Strata) | 9/9 on the hard subset | - | 32/32 in 3 runs |
 | Qwen3.8-27B pi IQ3_XXS (llama.cpp) | - | - | 32/32 (medium effort; "xhigh" without a thinking cap produced no files) |
 | Qwen4 IQ3_XXS (llama.cpp / Strata) | 13/14 / 14/14 | - | 32/32 / 32/32 |
+| Qwen4 UD-IQ4_XS (Strata 0.2.27, vision on) | 13/14 (deep-spec 13/13) | - | 32/32; restaurant dashboard 50/50 checks, first pass |
 
 The one task nearly every model failed asks the model to write its own tests; failing attempts used a test library that was not installed. A deep-spec task (80-90K token prompt) had a defect in its own grader (one required rule was never shown in the prompt), so earlier "10/13" results on it are really the ceiling. It was fixed later and only Qwen Coder (13/13) was rerun on the fixed version.
+
+Qwen4 IQ3_XXS vs IQ4_XS on Strata: the larger quant costs ~7% decode at short context (85 vs ~91 tok/s) and ~8% more at 32K+ (flat out to 94K), prefill is similar (1.1-1.3K tok/s; IQ3 reached 1465 at 90K vs 1264). On the quality tests above the two were indistinguishable (the tests are saturated); we kept IQ4_XS as the daily Qwen4 and deleted IQ3. Single runs; IQ3 decode at 32K/90K was never measured.
 
 ## Takeaways
 

@@ -32,7 +32,7 @@ Full details with numbers and what did *not* help: [`docs/hardware-playbook.md`]
 
 ![decode all models](charts/decode-all-models.png)
 
-Per-model speed, VRAM placement, context and agent quality: [`docs/model-comparison.md`](docs/model-comparison.md). Rows use different methods, so it shows what each configuration achieved rather than a controlled ranking.
+Qwen4 UD-IQ4_XS (Strata 0.2.27) is included: ~85 tok/s decode short, ~78 at 94K, prefill ~1260, with vision on the CPU. Per-model speed, VRAM placement, context and agent quality: [`docs/model-comparison.md`](docs/model-comparison.md). Rows use different methods, so it shows what each configuration achieved rather than a controlled ranking.
 
 ## Case study: Qwen4-35B-A3B, llama.cpp vs Strata
 

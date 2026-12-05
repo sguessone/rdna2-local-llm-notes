@@ -33,7 +33,7 @@ On a 16 GB card the model trunk (attention, dense layers, head) is small compare
 
 ## 5. Choose the engine that matches the card
 
-- Same model (Qwen4-35B-A3B IQ3_XXS), same 128K context: Strata ~1000-1465 tok/s prefill and ~90 tok/s decode vs llama.cpp 219-288 and 27-51, because llama.cpp had to move 22 layers of experts to the CPU while Strata runs a resident expert cache.
+- Same model (Qwen4-35B-A3B IQ3_XXS), same 128K context: Strata ~1000-1465 tok/s prefill and ~90 tok/s decode (IQ4_XS, a larger quant: 85 / ~78 at 94K, prefill ~1260) vs llama.cpp 219-288 and 27-51, because llama.cpp had to move 22 layers of experts to the CPU while Strata runs a resident expert cache.
 - PolyStrata with the fork README's tuned environment ran Inkling IQ4_XS at 1470 prefill / 63.6 decode, versus 511 / 39.9 with default settings (same file).
 - Two small engine flags (scratch-buffer aliasing and smaller staging) gave +8-10% prefill and +220 resident experts at the same VRAM (2717 -> 2937 of 3072).
 - A missing GPU kernel can silently push experts off the GPU: a mixed-quant model with IQ1_S tensors in three layers had 392 experts stuck on the CPU path and ran prefill 3x slower (~500 tok/s); after the engine gained that kernel it ran 1057-1343 tok/s with 3051/3072 experts resident.

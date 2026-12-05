@@ -1,6 +1,6 @@
 # Running Qwen4-35B-A3B with Strata on an RX 6000 card
 
-Tested with Strata **0.2.27** (terminal/Control 0.1.74.4, Qwen4 engine `strata-q4-lite` 0.1.74.1) on Linux, RX 6900 XT, using the Unsloth GGUF `UD-IQ3_XXS`. The release notes list AMD RX 6000/7000/9000 on Linux as supported for Qwen4 (0.2.26+); the crash in long chats on AMD is fixed by the 0.1.74.1 engine package.
+Tested with Strata **0.2.27** (terminal/Control 0.1.74.4, Qwen4 engine `strata-q4-lite` 0.1.74.1) on Linux, RX 6900 XT, using the Unsloth GGUF `UD-IQ3_XXS`, later also `UD-IQ4_XS` (same launch, `--model ud-iq4_xs`; shard 2, MTP sidecar and mmproj are shared, so a symlink to the other quant's folder is enough; it fit with the same 128K and vision-on-CPU settings). The release notes list AMD RX 6000/7000/9000 on Linux as supported for Qwen4 (0.2.26+); the crash in long chats on AMD is fixed by the 0.1.74.1 engine package.
 
 ## 1. Update
 
